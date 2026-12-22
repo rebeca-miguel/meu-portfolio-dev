@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Portfólio — Rebeca Miguel
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfólio profissional desenvolvido em **React + TypeScript + Vite**, com layout moderno em estilo *dashboard* (inspirado em interfaces de fintech), alternância entre modo claro/escuro e arquitetura organizada em camadas.
 
-Currently, two official plugins are available:
+## ✨ Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Navegação em etapas:** barra lateral fixa com acesso rápido à Visão Geral, Experiências, Projetos e Contato.
+- **Filtro interativo de projetos:** visualização por categoria (`Todos`, `Full-Stack`, `Back-end` e `Cloud`).
+- **Cards de resumo (KPIs):** visão rápida das entregas, experiências e foco técnico com efeitos suaves de *hover*.
+- **Tema claro e escuro:** alternância dinâmica com variáveis CSS e alto contraste.
+- **Arquitetura em camadas:** separação entre dados (`src/data`) e componentes (`src/components`) para facilitar a manutenção e escalabilidade.
+- **Design responsivo:** adaptação automática para desktop, tablet e celular.
 
-## React Compiler
+## 🛠️ Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Front-end:** React, TypeScript, CSS3
+- **Build & Tooling:** Vite, npm
+- **Ícones:** Lucide React + SVGs customizados
+- **Deploy:** Render (Static Site)
 
-## Expanding the Oxlint configuration
+## 📂 Estrutura do projeto
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+src/
+├── data/
+│   └── portfolioData.ts        # Perfil, experiências e projetos
+├── components/
+│   ├── Header.tsx              # Navegação superior
+│   ├── Hero.tsx                # Apresentação e links sociais
+│   ├── ExperienceSection.tsx   # Trajetória profissional
+│   ├── ProjectsSection.tsx     # Grid de projetos com filtro
+│   └── ContactFooter.tsx       # Seção de contato e rodapé
+├── portfolio.css               # Estilos, tema e animações
+└── App.tsx                     # Layout principal em camadas
