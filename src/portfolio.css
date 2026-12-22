@@ -1,0 +1,124 @@
+:root {
+    --bg: #070f1a;
+    --surface: #0f1c2e;
+    --border: #1e334d;
+    --text: #ffffff;
+    --muted: #b6c7d9;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --gold: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+.portfolio-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.portfolio-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+.portfolio-main {
+    padding: 40px clamp(20px, 5vw, 56px);
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    gap: 56px;
+}
+
+.fintech-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fintech-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.14);
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 4px 0;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+@media (max-width: 860px) {
+    .portfolio-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
